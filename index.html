@@ -72,6 +72,15 @@ dialog .note{font-size:12px;color:#999}
 .op.thNone .lb{padding-left:54px}
 .op .atck{margin:0;flex:none;cursor:pointer}
 .op .off{font-size:11px;color:#8cf;flex:none;margin-left:auto}
+#dlgHelp{width:min(760px,92vw);max-height:86vh;padding:0}
+#dlgHelp #helpBody{max-height:calc(86vh - 60px);overflow-y:auto;padding:14px 20px;line-height:1.6}
+#dlgHelp h2{margin:0 0 8px;font-size:18px;color:#e0b060}
+#dlgHelp h3{margin:6px 0 2px;font-size:14px;color:#9cf}
+#dlgHelp .li{position:relative;padding-left:12px}
+#dlgHelp .li::before{content:'・';position:absolute;left:-2px;color:#888}
+#dlgHelp .sp{height:6px}
+#dlgHelp .row{padding:8px 14px;margin:0;border-top:1px solid #444}
+dialog::backdrop{background:rgba(0,0,0,.5)}
 </style></head><body>
 <div id="top">
   <button id="bOpenDir" title="選擇放PSD的資料夾（也可以直接把資料夾拖進視窗）">開啟資料夾</button>
@@ -85,6 +94,7 @@ dialog .note{font-size:12px;color:#999}
   <button id="bExpAvAll">匯出全部頭像</button>
   <button id="bExpFull">匯出整張</button>
   <button id="bExpFullAll">匯出全部整張</button>
+  <button id="bHelp">使用說明</button>
   
   <div class="grow"></div>
   <span id="status"></span>
@@ -129,7 +139,12 @@ dialog .note{font-size:12px;color:#999}
   
   <div class="row"><button id="sCancel">取消</button><button id="sOk">確定</button></div>
 </dialog>
+<dialog id="dlgHelp">
+  <div id="helpBody"></div>
+  <div class="row"><button id="hClose">關閉</button></div>
+</dialog>
 
+<script>window.__HELP__="表情工具 使用說明\n====================\n\n開啟\n- 用 Chrome 打開 https://sanichigo.github.io/expression-tool/ （建議加書籤）\n- 把放 PSD 的資料夾拖進視窗（或按「開啟資料夾」），第一次會問權限，按允許\n- 資料夾有多個 PSD 時，左上會出現下拉選單\n- 同資料夾的「PSD 同名.json」會自動讀取；沒有就自動建立，之後所有變更自動存檔\n- 下次打開按「繼續上次」即可\n- PSD、JSON 與匯出的圖片都只在自己電腦上處理，不會上傳到任何地方\n- 工具更新後重新整理網頁（F5）即可；若沒變化，按 Ctrl+F5\n\nPSD 規則\n- 「五官」圖層組：裡面每個子組是一個部位，子組裡每個圖層（或圖層組）是一個選項\n  - 「眉」「眼」「嘴」固定單選，常駐面板\n  - 其他子組預設單選，可在面板上切成多選\n  - 直接放在「五官」底下的單一圖層（汗、淚、臉紅…）是開關\n- CG 多角色：每個角色各自一組面板與頭像框\n  - 有多個「五官」組時，自動用上一層圖層組名稱當角色名（例如在「武」「媽」組裡）\n  - 也可以直接取名「五官_角色名」指定\n- 「嘴(4) 的複製」這種名稱也會認成嘴（眉、眼同理）；「眼鏡」不會被當成眼\n- 英文也可以：face（＝五官，角色名寫 face_A）、brow／brows（眉）、eye／eyes（眼）、mouth（嘴），大小寫不拘；eyebrow、eyeglasses 不會被誤認\n- SAI 存的 PSD 可以直接讀（圖層名會自動轉回正確中文）\n- 「#」切換組：圖層組名前加 #（全形半形都可）\n  - 冒號前相同的組會連動，例如「#手:上」「#手:中」「#手:下」共用一個「手」面板\n  - 冒號後只是標籤，隨便取\n  - 組裡同名圖層視為同一選項；某組沒有該選項時那組不顯示\n  - 沒冒號（例如「#帽子」）就是單獨一組\n- 「@」獨立圖層：圖層或圖層組名前加 @（全形半形都可），「五官」以外任何位置都可以\n  - 全部集中在右欄「@」面板，各自勾選開關，可以同時開好幾個\n  - 每項各自有位移：點那一列（不是勾選框）選中，再按「位移」\n  - 名稱自由取，同名會自動加編號；雙人 CG 建議名稱寫清楚是誰的（例如「@媽_髮飾」）\n  - @ 放在 # 組的選項裡時，要那個選項被選中且 @ 有勾才會顯示\n- 切換組（#）沒有位移功能\n- 合成順序完全照 PSD；支援不透明度、混合模式、剪裁遮色片；圖層樣式請先點陣化\n\n操作\n- 點面板啟用，滾輪／上下鍵換選項（滾輪只對作用中的面板換選項，其他面板上滾輪是捲動整欄）；多選面板用上下鍵移動、空白鍵勾選\n- 「位移」：方向鍵 1px、Shift+方向鍵 10px，或直接在畫面拖曳；Esc 結束\n- 主畫面：滾輪縮放、右鍵或中鍵拖曳平移、雙擊還原\n- 「調整框」：拖曳半身檢視框（藍）與頭像框（橘），拖右下角改大小\n- 右側面板：左欄眉眼嘴、右欄其他部位與切換組；「顯示縮圖」可開關（縮圖照原尺寸，超過 48px 才縮小）\n- 各欄之間的分隔線可拖曳調整寬度，雙擊還原預設\n- Ctrl+Z 復原、Ctrl+Y 重做、Ctrl+S 存新表情\n\n表情\n- 「存新表情」一律新增，未命名自動編 001、002…；雙擊改名\n- 點清單套用；「覆蓋」用目前畫面蓋掉選中的表情；「複製」「刪除」\n- 畫面與選中表情不同時，清單上方會顯示「未儲存」\n- PSD 改了圖層名導致找不到時，清單與面板會標紅\n\n匯出\n- 頭像：尺寸在「設定」改（預設 512），存到「頭像_PSD名」資料夾\n- 整張：原尺寸 PNG，存到「整張_PSD名」資料夾\n";</script>
 <script>/* ag-psd (MIT) https://github.com/Agamnentzar/ag-psd */
 (function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}g.agPsd = f()}})(function(){var define,module,exports;return (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 "use strict";
@@ -25639,14 +25654,15 @@ function tableData(withImg) {
 async function sendSheet() {
   if (!S.proj) return;
   if (!S.proj.expressions.length) { setStatus('還沒有表情', true); return; }
-  if (!S.proj.sheetUrl) { openSettings(); setStatus('請先在設定裡填 Apps Script 網址', true); return; }
+  const sheetUrl = window.__FIXED_SHEET_URL__ || S.proj.sheetUrl;
+  if (!sheetUrl) { openSettings(); setStatus('請先在設定裡填 Apps Script 網址', true); return; }
   busy(true, '產生對照表…'); await tick();
   try {
     const { cols, rows } = tableData(true);
     const imgCols = S.faces.length > 1 ? S.faces.map(f => '頭像:' + (f.key || '預設')) : ['頭像'];
     const body = JSON.stringify({ tab: S.proj.sheetTab || ('表情_' + S.base), psd: S.psdName, imgCols, columns: cols, rows, thumbSize: S.proj.thumbSize || 120 });
     busy(true, '寫入試算表中…');
-    const res = await fetch(S.proj.sheetUrl, { method: 'POST', body, redirect: 'follow' });
+    const res = await fetch(sheetUrl, { method: 'POST', body, redirect: 'follow' });
     const j = await res.json();
     if (!j.ok) throw new Error(j.error || '未知錯誤');
     if (S.faces.length > 1 && !j.multi) { setStatus('已寫入，但試算表那邊的 Apps Script 是舊版，只放了一張頭像：請貼上新程式碼並部署新版本', true); busy(false); return; }
@@ -25668,7 +25684,8 @@ async function copyTsv() {
 function openSettings() {
   if (!S.proj) return;
   $('sAvSize').value = S.proj.avatarSize;
-  if ($('sSheetUrl')) { $('sSheetUrl').value = S.proj.sheetUrl || ''; $('sSheetTab').value = S.proj.sheetTab || ''; $('sThumb').value = S.proj.thumbSize || 120; }
+  if ($('sSheetUrl')) $('sSheetUrl').value = S.proj.sheetUrl || '';
+  if ($('sSheetTab')) { $('sSheetTab').value = S.proj.sheetTab || ''; $('sThumb').value = S.proj.thumbSize || 120; }
   $('dlgSet').showModal();
 }
 $('sCancel').onclick = () => $('dlgSet').close();
@@ -25678,8 +25695,8 @@ $('sOk').onclick = () => {
   const av = clampN($('sAvSize').value, 16, 4096, S.proj.avatarSize);
   if (String(av) !== String($('sAvSize').value).trim()) notes.push(`頭像尺寸已調整為 ${av}（範圍 16～4096）`);
   S.proj.avatarSize = av;
-  if ($('sSheetUrl')) { // 精簡版（表情工具）沒有這些欄位，JSON 裡的值原樣保留
-    S.proj.sheetUrl = $('sSheetUrl').value.trim(); if (S.proj.sheetUrl) kvSet('lastSheetUrl', S.proj.sheetUrl);
+  if ($('sSheetUrl')) { S.proj.sheetUrl = $('sSheetUrl').value.trim(); if (S.proj.sheetUrl) kvSet('lastSheetUrl', S.proj.sheetUrl); }
+  if ($('sSheetTab')) { // 精簡版（表情工具）沒有這些欄位，JSON 裡的值原樣保留
     S.proj.sheetTab = $('sSheetTab').value.trim() || ('表情_' + S.base);
     const t = clampN($('sThumb').value, 32, 1024, S.proj.thumbSize || 120);
     if (String(t) !== String($('sThumb').value).trim()) notes.push(`對照表圖片尺寸已調整為 ${t}（範圍 32～1024）`);
@@ -25687,6 +25704,27 @@ $('sOk').onclick = () => {
   }
   $('dlgSet').close(); saveSoon(); setStatus(notes.length ? notes.join('；') : '設定已更新', notes.length > 0);
 };
+
+/* ---------------- 使用說明 ---------------- */
+function renderHelp() {
+  const box = $('helpBody'); if (box.dataset.done) return;
+  const lines = String(window.__HELP__ || '（沒有說明）').split('\n');
+  const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let html = '';
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^=+$/.test(l.trim())) continue;
+    if (i + 1 < lines.length && /^=+$/.test(lines[i + 1].trim())) { html += `<h2>${esc(l)}</h2>`; continue; }
+    if (!l.trim()) { html += '<div class="sp"></div>'; continue; }
+    const m = l.match(/^(\s*)- (.*)$/);
+    if (m) { html += `<div class="li" style="margin-left:${m[1].length * 8 + 4}px">${esc(m[2])}</div>`; continue; }
+    html += `<h3>${esc(l)}</h3>`;
+  }
+  box.innerHTML = html; box.dataset.done = '1';
+}
+$('bHelp').onclick = () => { renderHelp(); $('dlgHelp').showModal(); };
+$('hClose').onclick = () => $('dlgHelp').close();
+$('dlgHelp').addEventListener('click', e => { if (e.target === $('dlgHelp')) $('dlgHelp').close(); });
 
 /* ---------------- 鍵盤 ---------------- */
 window.addEventListener('keydown', e => {

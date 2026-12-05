@@ -52,9 +52,3 @@ PSD 規則
 匯出
 - 頭像：尺寸在「設定」改（預設 512），存到「頭像_PSD名」資料夾
 - 整張：原尺寸 PNG，存到「整張_PSD名」資料夾
-
-資料格式（給之後串 Godot / Spine 用）
-- PSD 同名 .json，format = "face-expression-tool"、version = 1
-- expressions[].state.parts["角色鍵␟部位"] = { sel:[選項名], dx, dy }
-- expressions[].state.switches["切換組名"] = 選項名
-- proj.extra、expressions[].extra 是保留欄位，可自由放東西，工具不會清掉
